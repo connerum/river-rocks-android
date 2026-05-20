@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#257BB2</color>
+    <string name="app_name">River Rocks Landing</string>
+    <style name="Theme.RiverRocksLanding" parent="android:Theme.Material.Light.NoActionBar"/>
+</resources>
