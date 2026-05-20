@@ -1,233 +1,287 @@
 package com.riverrocks.landingresort.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.riverrocks.landingresort.data.models.BookingSection
+import com.riverrocks.landingresort.data.models.DiningSection
 import com.riverrocks.landingresort.data.models.ResortEvent
 import com.riverrocks.landingresort.data.models.WeatherSnapshot
+import com.riverrocks.landingresort.ui.theme.*
 import com.riverrocks.landingresort.viewmodel.ResortViewModel
+import kotlin.math.roundToInt
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(viewModel: ResortViewModel) {
+fun HomeScreen(viewModel: ResortViewModel, modifier: Modifier = Modifier) {
+    val user by viewModel.currentUser.collectAsState()
     val weather by viewModel.currentWeather.collectAsState()
-    val events by viewModel.events.collectAsState()
+    val isGateOpen by viewModel.isGateOpen.collectAsState()
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("River Rocks Landing", color = MaterialTheme.colorScheme.onPrimary) },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary
-                )
-            )
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(PageBackground)
+            .verticalScroll(rememberScrollState()),
+    ) {
+        HeaderSection(firstName = user?.firstName ?: "Guest", stayStatus = user?.stayStatus?.title.orEmpty(), membership = user?.membershipTier?.title ?: "Explorer")
+        Column(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            GateAccessWidget(isGateOpen = isGateOpen, onOpen = viewModel::openGate)
+            QuickLinksSection(viewModel)
+            TodaysEventsSection(events = viewModel.todaysEvents, onSeeAll = { viewModel.navigateToBookings(BookingSection.EVENTS) })
+            WeatherWidget(weather = weather, isLoading = viewModel.isLoadingWeather.collectAsState().value, error = viewModel.weatherError.collectAsState().value)
+            Spacer(Modifier.height(12.dp))
         }
-    ) { paddingValues ->
-        LazyColumn(
+    }
+}
+
+@Composable
+private fun HeaderSection(firstName: String, stayStatus: String, membership: String) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(200.dp)
+            .background(Brush.linearGradient(listOf(DeepBlue, RiverBlue, Color(0xFF3973A6)))),
+        contentAlignment = Alignment.BottomStart,
+    ) {
+        Row(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 20.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            item { WeatherCard(weather) }
-
-            item {
-                Text(
-                    text = "Upcoming Events",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-
-            items(events.take(3)) { event ->
-                EventCard(event = event, onPurchaseTicket = { viewModel.purchaseTicket(event, 1) })
-            }
-
-            item {
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "Quick Actions",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-
-            item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    QuickActionCard(
-                        modifier = Modifier.weight(1f),
-                        icon = Icons.Default.ArrowForward,
-                        title = "Gate",
-                        subtitle = "Open Resort Gate",
-                        onClick = { viewModel.openGate() }
-                    )
-                    QuickActionCard(
-                        modifier = Modifier.weight(1f),
-                        icon = Icons.Default.Phone,
-                        title = "Call Us",
-                        subtitle = "256-543-7111",
-                        onClick = { }
-                    )
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Welcome back,", style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.82f))
+                Text(firstName, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = Color.White)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.VerifiedUser, contentDescription = null, tint = GoldAccent, modifier = Modifier.size(17.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stayStatus, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.9f))
+                    Text("  •  ", color = Color.White.copy(alpha = 0.55f))
+                    Text("$membership Member", style = MaterialTheme.typography.bodyMedium, color = GoldAccent)
                 }
             }
-        }
-    }
-}
-
-@Composable
-fun WeatherCard(weather: WeatherSnapshot?) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
-    ) {
-        if (weather != null) {
-            Row(
+            IconButton(
+                onClick = {},
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                    .size(42.dp)
+                    .clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.18f)),
             ) {
-                Column {
-                    Text(
-                        text = "${weather.temperatureFahrenheit.toInt()}°F",
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = weather.condition,
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-                    Text(
-                        text = "Feels like ${weather.feelsLikeFahrenheit.toInt()}°F",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = "Wind: ${weather.windSpeedMPH.toInt()} mph",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                Icon(
-                    imageVector = when {
-                        weather.symbolName.contains("sun", ignoreCase = true) -> Icons.Default.WbSunny
-                        weather.symbolName.contains("cloud", ignoreCase = true) -> Icons.Default.Cloud
-                        weather.symbolName.contains("rain", ignoreCase = true) -> Icons.Default.WaterDrop
-                        else -> Icons.Default.WbSunny
-                    },
-                    contentDescription = "Weather icon",
-                    modifier = Modifier.size(56.dp),
-                    tint = MaterialTheme.colorScheme.primary
-                )
-            }
-        } else {
-            Box(modifier = Modifier.padding(16.dp)) {
-                Text("Loading weather...")
+                Icon(Icons.Default.Notifications, contentDescription = "Notifications", tint = Color.White)
             }
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun QuickActionCard(modifier: Modifier = Modifier, icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, subtitle: String, onClick: () -> Unit) {
-    Card(
-        modifier = modifier,
-        onClick = onClick
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Icon(icon, contentDescription = title, modifier = Modifier.size(32.dp), tint = MaterialTheme.colorScheme.primary)
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
-}
+private fun GateAccessWidget(isGateOpen: Boolean, onOpen: () -> Unit) {
+    var offset by remember { mutableFloatStateOf(0f) }
+    val maxOffset = 220f
 
-@Composable
-fun EventCard(event: ResortEvent, onPurchaseTicket: () -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Top
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = event.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "${event.date} at ${event.time}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = event.location,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+    IosCard {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Default.GppGood, contentDescription = null, tint = DeepBlue)
+                Spacer(Modifier.width(8.dp))
+                Text("Resort Gate Access", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.weight(1f))
+                if (isGateOpen) {
+                    AssistChip(onClick = {}, label = { Text("Open") }, leadingIcon = { Icon(Icons.Default.CheckCircle, null, Modifier.size(16.dp)) })
                 }
-                Column(horizontalAlignment = Alignment.End) {
-                    if (event.isFree) {
-                        Text(
-                            text = "FREE",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    } else {
-                        Text(
-                            text = "$${String.format("%.0f", event.price)}",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
+            }
+
+            if (isGateOpen) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(SuccessGreen.copy(alpha = 0.10f))
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Default.LockOpen, contentDescription = null, tint = SuccessGreen)
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text("Gate is Open", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = SuccessGreen)
+                        Text("Auto-closes in 5 seconds", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+                    }
+                }
+            } else {
+                Box(
+                    modifier = Modifier
+                        .width(280.dp)
+                        .height(64.dp)
+                        .clip(RoundedCornerShape(32.dp))
+                        .background(DeepBlue.copy(alpha = 0.08f))
+                        .align(Alignment.CenterHorizontally),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    Box(
+                        Modifier
+                            .fillMaxHeight()
+                            .width((offset + 60).dp)
+                            .background(DeepBlue.copy(alpha = 0.05f)),
+                    )
+                    Text("Slide to Open Gate", modifier = Modifier.align(Alignment.Center), color = DeepBlue.copy(alpha = 0.52f), fontWeight = FontWeight.Medium)
+                    Box(
+                        modifier = Modifier
+                            .offset { IntOffset(offset.roundToInt() + 4, 0) }
+                            .size(56.dp)
+                            .clip(CircleShape)
+                            .background(DeepBlue)
+                            .pointerInput(Unit) {
+                                detectDragGestures(
+                                    onDragEnd = {
+                                        if (offset > maxOffset * 0.85f) {
+                                            onOpen()
+                                        }
+                                        offset = 0f
+                                    },
+                                ) { _, dragAmount ->
+                                    offset = (offset + dragAmount.x).coerceIn(0f, maxOffset)
+                                }
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(Icons.Default.KeyboardDoubleArrowRight, contentDescription = "Open gate", tint = Color.White)
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = event.description,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(modifier = Modifier.height(12.dp))
-            if (!event.isFree) {
-                Button(
-                    onClick = onPurchaseTicket,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("Purchase Ticket")
+        }
+    }
+}
+
+@Composable
+private fun QuickLinksSection(viewModel: ResortViewModel) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("Quick Actions", modifier = Modifier.padding(horizontal = 4.dp), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            QuickLinkCard(Icons.Default.Restaurant, "Restaurant", "View Menu", RiverBlue, Modifier.weight(1f)) { viewModel.navigateToDining(DiningSection.RESTAURANT) }
+            QuickLinkCard(Icons.Default.ShoppingBag, "Meal Prep", "Order To-Go", ForestGreen, Modifier.weight(1f)) { viewModel.navigateToDining(DiningSection.MEAL_PREP) }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            QuickLinkCard(Icons.Default.Sailing, "Rentals", "Book Now", GoldAccent, Modifier.weight(1f)) { viewModel.navigateToBookings(BookingSection.VEHICLES) }
+            QuickLinkCard(Icons.Default.ConfirmationNumber, "Events", "Today's Schedule", WarningOrange, Modifier.weight(1f)) { viewModel.navigateToBookings(BookingSection.EVENTS) }
+        }
+    }
+}
+
+@Composable
+private fun QuickLinkCard(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, subtitle: String, color: Color, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    IosCard(
+        modifier = modifier
+            .height(128.dp)
+            .clickable(onClick = onClick)
+            .clip(RoundedCornerShape(16.dp))
+            .background(CardBackground)
+            .padding(0.dp),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(16.dp))
+                .background(CardBackground)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(
+                Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Brush.linearGradient(listOf(color, color.copy(alpha = 0.72f)))),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(icon, contentDescription = null, tint = Color.White)
+            }
+            Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+        }
+    }
+}
+
+@Composable
+private fun TodaysEventsSection(events: List<ResortEvent>, onSeeAll: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(modifier = Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Upcoming Events", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.weight(1f))
+            TextButton(onClick = onSeeAll) { Text("See All") }
+        }
+        Row(
+            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            events.forEach { event -> EventMiniCard(event) }
+        }
+    }
+}
+
+@Composable
+private fun EventMiniCard(event: ResortEvent) {
+    IosCard(modifier = Modifier.width(170.dp)) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                GradientIcon(eventIcon(event.category), null, riverGradient, Modifier.size(28.dp))
+                Spacer(Modifier.weight(1f))
+                if (event.isFree) {
+                    Text("FREE", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = SuccessGreen)
                 }
-            } else {
-                OutlinedButton(
-                    onClick = onPurchaseTicket,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("RSVP")
+            }
+            Text(event.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            InfoLine(Icons.Default.Schedule, timeText(event.date))
+            Text(event.location, style = MaterialTheme.typography.bodySmall, color = TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@Composable
+private fun WeatherWidget(weather: WeatherSnapshot?, isLoading: Boolean, error: String?) {
+    IosCard {
+        Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Resort Weather", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = TextSecondary)
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(weather?.let { "${it.temperatureFahrenheit}°" } ?: "--°", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                    Text("F", modifier = Modifier.padding(bottom = 5.dp), color = TextSecondary)
+                }
+                Text(weather?.condition ?: if (isLoading) "Loading live conditions" else "Weather unavailable", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+                if (weather != null) {
+                    Text("Feels like ${weather.feelsLikeFahrenheit}°", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+                } else if (!error.isNullOrEmpty()) {
+                    Text(error, style = MaterialTheme.typography.bodySmall, color = TextSecondary, maxLines = 2)
+                }
+            }
+            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(weatherIcon(weather?.symbolName.orEmpty()), contentDescription = null, tint = RiverBlue, modifier = Modifier.size(42.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    InfoLine(Icons.Default.Air, weather?.let { "${it.windSpeedMPH} mph" } ?: "-- mph")
+                    InfoLine(Icons.Default.WaterDrop, weather?.let { "${it.humidityPercent}%" } ?: "--%")
+                }
+                if (isLoading) {
+                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                 }
             }
         }

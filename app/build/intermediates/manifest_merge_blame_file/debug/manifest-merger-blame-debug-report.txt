@@ -9,136 +9,136 @@
 9        android:targetSdkVersion="34" />
 10
 11    <uses-permission android:name="android.permission.INTERNET" />
-11-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:4:5-67
-11-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:4:22-64
+11-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:4:5-67
+11-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:4:22-64
 12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-12-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:5:5-79
-12-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:5:22-76
+12-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:5:5-79
+12-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:5:22-76
 13
 14    <permission
-14-->[androidx.core:core:1.12.0] /root/.gradle/caches/transforms-3/0d4ffc60e85a7c7f9fbeb27599893adc/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
+14-->[androidx.core:core:1.12.0] /Users/connerum/.gradle/caches/transforms-3/0d4ffc60e85a7c7f9fbeb27599893adc/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
 15        android:name="com.riverrocks.landingresort.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-15-->[androidx.core:core:1.12.0] /root/.gradle/caches/transforms-3/0d4ffc60e85a7c7f9fbeb27599893adc/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
+15-->[androidx.core:core:1.12.0] /Users/connerum/.gradle/caches/transforms-3/0d4ffc60e85a7c7f9fbeb27599893adc/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
 16        android:protectionLevel="signature" />
-16-->[androidx.core:core:1.12.0] /root/.gradle/caches/transforms-3/0d4ffc60e85a7c7f9fbeb27599893adc/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
+16-->[androidx.core:core:1.12.0] /Users/connerum/.gradle/caches/transforms-3/0d4ffc60e85a7c7f9fbeb27599893adc/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
 17
 18    <uses-permission android:name="com.riverrocks.landingresort.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-18-->[androidx.core:core:1.12.0] /root/.gradle/caches/transforms-3/0d4ffc60e85a7c7f9fbeb27599893adc/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
-18-->[androidx.core:core:1.12.0] /root/.gradle/caches/transforms-3/0d4ffc60e85a7c7f9fbeb27599893adc/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
+18-->[androidx.core:core:1.12.0] /Users/connerum/.gradle/caches/transforms-3/0d4ffc60e85a7c7f9fbeb27599893adc/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
+18-->[androidx.core:core:1.12.0] /Users/connerum/.gradle/caches/transforms-3/0d4ffc60e85a7c7f9fbeb27599893adc/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
 19
 20    <application
-20-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:7:5-23:19
+20-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:7:5-23:19
 21        android:allowBackup="true"
-21-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:8:9-35
+21-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:8:9-35
 22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-22-->[androidx.core:core:1.12.0] /root/.gradle/caches/transforms-3/0d4ffc60e85a7c7f9fbeb27599893adc/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
+22-->[androidx.core:core:1.12.0] /Users/connerum/.gradle/caches/transforms-3/0d4ffc60e85a7c7f9fbeb27599893adc/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
 23        android:debuggable="true"
 24        android:extractNativeLibs="false"
 25        android:icon="@mipmap/ic_launcher"
-25-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:9:9-43
+25-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:9:9-43
 26        android:label="River Rocks Landing"
-26-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:10:9-44
+26-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:10:9-44
 27        android:roundIcon="@mipmap/ic_launcher_round"
-27-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:11:9-54
+27-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:11:9-54
 28        android:supportsRtl="true"
-28-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:12:9-35
+28-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:12:9-35
 29        android:theme="@style/Theme.RiverRocksLanding" >
-29-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:13:9-55
+29-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:13:9-55
 30        <activity
-30-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:14:9-22:20
+30-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:14:9-22:20
 31            android:name="com.riverrocks.landingresort.MainActivity"
-31-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:15:13-41
+31-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:15:13-41
 32            android:exported="true"
-32-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:16:13-36
+32-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:16:13-36
 33            android:theme="@style/Theme.RiverRocksLanding" >
-33-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:17:13-59
+33-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:17:13-59
 34            <intent-filter>
-34-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:18:13-21:29
+34-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:18:13-21:29
 35                <action android:name="android.intent.action.MAIN" />
-35-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:19:17-69
-35-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:19:25-66
+35-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:19:17-69
+35-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:19:25-66
 36
 37                <category android:name="android.intent.category.LAUNCHER" />
-37-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:20:17-77
-37-->/workspace/river-rocks-android/app/src/main/AndroidManifest.xml:20:27-74
+37-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:20:17-77
+37-->/Users/connerum/river-rocks-android/app/src/main/AndroidManifest.xml:20:27-74
 38            </intent-filter>
 39        </activity>
 40        <activity
-40-->[androidx.compose.ui:ui-test-manifest:1.5.4] /root/.gradle/caches/transforms-3/ce74ea28fddcae2159368c637159ec30/transformed/jetified-ui-test-manifest-1.5.4/AndroidManifest.xml:23:9-25:39
+40-->[androidx.compose.ui:ui-test-manifest:1.5.4] /Users/connerum/.gradle/caches/transforms-3/ce74ea28fddcae2159368c637159ec30/transformed/jetified-ui-test-manifest-1.5.4/AndroidManifest.xml:23:9-25:39
 41            android:name="androidx.activity.ComponentActivity"
-41-->[androidx.compose.ui:ui-test-manifest:1.5.4] /root/.gradle/caches/transforms-3/ce74ea28fddcae2159368c637159ec30/transformed/jetified-ui-test-manifest-1.5.4/AndroidManifest.xml:24:13-63
+41-->[androidx.compose.ui:ui-test-manifest:1.5.4] /Users/connerum/.gradle/caches/transforms-3/ce74ea28fddcae2159368c637159ec30/transformed/jetified-ui-test-manifest-1.5.4/AndroidManifest.xml:24:13-63
 42            android:exported="true" />
-42-->[androidx.compose.ui:ui-test-manifest:1.5.4] /root/.gradle/caches/transforms-3/ce74ea28fddcae2159368c637159ec30/transformed/jetified-ui-test-manifest-1.5.4/AndroidManifest.xml:25:13-36
+42-->[androidx.compose.ui:ui-test-manifest:1.5.4] /Users/connerum/.gradle/caches/transforms-3/ce74ea28fddcae2159368c637159ec30/transformed/jetified-ui-test-manifest-1.5.4/AndroidManifest.xml:25:13-36
 43        <activity
-43-->[androidx.compose.ui:ui-tooling-android:1.5.4] /root/.gradle/caches/transforms-3/f01da08edd541514dd08715354e76c75/transformed/jetified-ui-tooling-release/AndroidManifest.xml:23:9-25:39
+43-->[androidx.compose.ui:ui-tooling-android:1.5.4] /Users/connerum/.gradle/caches/transforms-3/f01da08edd541514dd08715354e76c75/transformed/jetified-ui-tooling-release/AndroidManifest.xml:23:9-25:39
 44            android:name="androidx.compose.ui.tooling.PreviewActivity"
-44-->[androidx.compose.ui:ui-tooling-android:1.5.4] /root/.gradle/caches/transforms-3/f01da08edd541514dd08715354e76c75/transformed/jetified-ui-tooling-release/AndroidManifest.xml:24:13-71
+44-->[androidx.compose.ui:ui-tooling-android:1.5.4] /Users/connerum/.gradle/caches/transforms-3/f01da08edd541514dd08715354e76c75/transformed/jetified-ui-tooling-release/AndroidManifest.xml:24:13-71
 45            android:exported="true" />
-45-->[androidx.compose.ui:ui-tooling-android:1.5.4] /root/.gradle/caches/transforms-3/f01da08edd541514dd08715354e76c75/transformed/jetified-ui-tooling-release/AndroidManifest.xml:25:13-36
+45-->[androidx.compose.ui:ui-tooling-android:1.5.4] /Users/connerum/.gradle/caches/transforms-3/f01da08edd541514dd08715354e76c75/transformed/jetified-ui-tooling-release/AndroidManifest.xml:25:13-36
 46
 47        <provider
-47-->[androidx.emoji2:emoji2:1.4.0] /root/.gradle/caches/transforms-3/954754e97232404aee9aedf61372c725/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:24:9-32:20
+47-->[androidx.emoji2:emoji2:1.4.0] /Users/connerum/.gradle/caches/transforms-3/954754e97232404aee9aedf61372c725/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:24:9-32:20
 48            android:name="androidx.startup.InitializationProvider"
-48-->[androidx.emoji2:emoji2:1.4.0] /root/.gradle/caches/transforms-3/954754e97232404aee9aedf61372c725/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:25:13-67
+48-->[androidx.emoji2:emoji2:1.4.0] /Users/connerum/.gradle/caches/transforms-3/954754e97232404aee9aedf61372c725/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:25:13-67
 49            android:authorities="com.riverrocks.landingresort.androidx-startup"
-49-->[androidx.emoji2:emoji2:1.4.0] /root/.gradle/caches/transforms-3/954754e97232404aee9aedf61372c725/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:26:13-68
+49-->[androidx.emoji2:emoji2:1.4.0] /Users/connerum/.gradle/caches/transforms-3/954754e97232404aee9aedf61372c725/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:26:13-68
 50            android:exported="false" >
-50-->[androidx.emoji2:emoji2:1.4.0] /root/.gradle/caches/transforms-3/954754e97232404aee9aedf61372c725/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:27:13-37
+50-->[androidx.emoji2:emoji2:1.4.0] /Users/connerum/.gradle/caches/transforms-3/954754e97232404aee9aedf61372c725/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:27:13-37
 51            <meta-data
-51-->[androidx.emoji2:emoji2:1.4.0] /root/.gradle/caches/transforms-3/954754e97232404aee9aedf61372c725/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:29:13-31:52
+51-->[androidx.emoji2:emoji2:1.4.0] /Users/connerum/.gradle/caches/transforms-3/954754e97232404aee9aedf61372c725/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:29:13-31:52
 52                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-52-->[androidx.emoji2:emoji2:1.4.0] /root/.gradle/caches/transforms-3/954754e97232404aee9aedf61372c725/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:30:17-75
+52-->[androidx.emoji2:emoji2:1.4.0] /Users/connerum/.gradle/caches/transforms-3/954754e97232404aee9aedf61372c725/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:30:17-75
 53                android:value="androidx.startup" />
-53-->[androidx.emoji2:emoji2:1.4.0] /root/.gradle/caches/transforms-3/954754e97232404aee9aedf61372c725/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:31:17-49
+53-->[androidx.emoji2:emoji2:1.4.0] /Users/connerum/.gradle/caches/transforms-3/954754e97232404aee9aedf61372c725/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:31:17-49
 54            <meta-data
-54-->[androidx.lifecycle:lifecycle-process:2.6.2] /root/.gradle/caches/transforms-3/5fbfed2406da1ec4cc4dfee4163f3868/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+54-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/connerum/.gradle/caches/transforms-3/5fbfed2406da1ec4cc4dfee4163f3868/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
 55                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-55-->[androidx.lifecycle:lifecycle-process:2.6.2] /root/.gradle/caches/transforms-3/5fbfed2406da1ec4cc4dfee4163f3868/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+55-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/connerum/.gradle/caches/transforms-3/5fbfed2406da1ec4cc4dfee4163f3868/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
 56                android:value="androidx.startup" />
-56-->[androidx.lifecycle:lifecycle-process:2.6.2] /root/.gradle/caches/transforms-3/5fbfed2406da1ec4cc4dfee4163f3868/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+56-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/connerum/.gradle/caches/transforms-3/5fbfed2406da1ec4cc4dfee4163f3868/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
 57            <meta-data
-57-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+57-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
 58                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-58-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+58-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
 59                android:value="androidx.startup" />
-59-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+59-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
 60        </provider>
 61
 62        <receiver
-62-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+62-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
 63            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-63-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+63-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
 64            android:directBootAware="false"
-64-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+64-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
 65            android:enabled="true"
-65-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+65-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
 66            android:exported="true"
-66-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+66-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
 67            android:permission="android.permission.DUMP" >
-67-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+67-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
 68            <intent-filter>
-68-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+68-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
 69                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-69-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
-69-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+69-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+69-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
 70            </intent-filter>
 71            <intent-filter>
-71-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+71-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
 72                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-72-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
-72-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+72-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+72-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
 73            </intent-filter>
 74            <intent-filter>
-74-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+74-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
 75                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-75-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
-75-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+75-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+75-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
 76            </intent-filter>
 77            <intent-filter>
-77-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+77-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
 78                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-78-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
-78-->[androidx.profileinstaller:profileinstaller:1.3.0] /root/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+78-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+78-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/connerum/.gradle/caches/transforms-3/0958391ed1bbaffea09c8dbd0d330037/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
 79            </intent-filter>
 80        </receiver>
 81    </application>
