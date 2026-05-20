@@ -1,6 +1,7 @@
 package com.riverrocks.landingresort.ui.screens
 
-import androidx.compose.foundation.Canvas
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -16,11 +17,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
 import com.riverrocks.landingresort.data.models.SafeZone
 import com.riverrocks.landingresort.data.models.SafetyLinqBracelet
 import com.riverrocks.landingresort.ui.theme.*
@@ -134,32 +134,34 @@ private fun SafetyLinqScreen(viewModel: ResortViewModel, modifier: Modifier = Mo
 @Composable
 private fun SafetyMapView(bracelets: List<SafetyLinqBracelet>, zones: List<SafeZone>) {
     Box(Modifier.fillMaxSize()) {
-        Canvas(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color(0xFFE8EFEA)),
-        ) {
-            val w = size.width
-            val h = size.height
-            drawRect(Color(0xFFDDE9E2))
-            for (i in 0..8) {
-                drawLine(Color.White.copy(alpha = 0.65f), Offset(i * w / 8f, 0f), Offset(i * w / 8f, h), 1.5f)
-                drawLine(Color.White.copy(alpha = 0.65f), Offset(0f, i * h / 8f), Offset(w, i * h / 8f), 1.5f)
+        AndroidView(
+            modifier = Modifier.fillMaxSize(),
+            factory = { context ->
+                WebView(context).apply {
+                    webViewClient = WebViewClient()
+                    settings.javaScriptEnabled = true
+                    settings.domStorageEnabled = true
+                    settings.loadWithOverviewMode = true
+                    settings.useWideViewPort = true
+                    loadDataWithBaseURL(
+                        "https://www.openstreetmap.org/",
+                        safetyMapHtml(bracelets, zones),
+                        "text/html",
+                        "UTF-8",
+                        null,
+                    )
+                }
+            },
+            update = { webView ->
+                webView.loadDataWithBaseURL(
+                    "https://www.openstreetmap.org/",
+                    safetyMapHtml(bracelets, zones),
+                    "text/html",
+                    "UTF-8",
+                    null,
+                )
             }
-            zones.forEachIndexed { index, zone ->
-                val x = w * (0.34f + index * 0.17f)
-                val y = h * (0.34f + index * 0.12f)
-                val restricted = zone.name.contains("Restricted")
-                drawCircle(if (restricted) Color.Red.copy(alpha = 0.12f) else Color.Green.copy(alpha = 0.12f), radius = zone.radiusMeters.toFloat() * 1.4f, center = Offset(x, y))
-                drawCircle(if (restricted) Color.Red.copy(alpha = 0.5f) else Color.Green.copy(alpha = 0.5f), radius = zone.radiusMeters.toFloat() * 1.4f, center = Offset(x, y), style = Stroke(width = 3f))
-            }
-            bracelets.forEachIndexed { index, bracelet ->
-                val x = w * (0.42f + index * 0.12f)
-                val y = h * (0.45f - index * 0.10f)
-                drawCircle(if (bracelet.isActive) RiverBlue else SlateGray, radius = 22f, center = Offset(x, y))
-                drawCircle(Color.White, radius = 25f, center = Offset(x, y), style = Stroke(width = 4f))
-            }
-        }
+        )
         Row(
             modifier = Modifier
                 .align(Alignment.BottomStart)
@@ -170,6 +172,77 @@ private fun SafetyMapView(bracelets: List<SafetyLinqBracelet>, zones: List<SafeZ
             bracelets.forEach { bracelet -> BraceletStatusPill(bracelet) }
         }
     }
+}
+
+private fun safetyMapHtml(bracelets: List<SafetyLinqBracelet>, zones: List<SafeZone>): String {
+    fun js(value: String): String = value
+        .replace("\\", "\\\\")
+        .replace("'", "\\'")
+        .replace("\n", " ")
+
+    val zoneScript = zones.joinToString("\n") { zone ->
+        val restricted = zone.name.contains("Restricted")
+        val color = if (restricted) "#d32f2f" else "#238636"
+        """
+        L.circle([${zone.centerLatitude}, ${zone.centerLongitude}], {
+          radius: ${zone.radiusMeters},
+          color: '$color',
+          weight: 2,
+          fillColor: '$color',
+          fillOpacity: 0.14
+        }).addTo(map).bindTooltip('${js(zone.name)}');
+        L.marker([${zone.centerLatitude}, ${zone.centerLongitude}], { icon: zoneIcon('$color', ${restricted.toString()}) }).addTo(map).bindPopup('${js(zone.name)}<br>Radius: ${zone.radiusMeters.roundToInt()}m');
+        """.trimIndent()
+    }
+    val braceletScript = bracelets.joinToString("\n") { bracelet ->
+        val color = if (bracelet.isActive) "#2c5987" else "#586572"
+        """
+        L.marker([${bracelet.latitude}, ${bracelet.longitude}], { icon: braceletIcon('$color') }).addTo(map).bindPopup('<b>${js(bracelet.wearerName)}</b><br>${js(bracelet.name)}<br>Battery: ${bracelet.batteryLevel}%');
+        """.trimIndent()
+    }
+    return """
+        <!doctype html>
+        <html>
+        <head>
+          <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+          <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+          <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+          <style>
+            html, body, #map { height: 100%; margin: 0; padding: 0; background: #dde9e2; }
+            .pin {
+              width: 34px; height: 34px; border-radius: 50%;
+              display: flex; align-items: center; justify-content: center;
+              color: white; font-size: 18px; font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+              border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,.28);
+            }
+            .zone {
+              width: 24px; height: 24px; border-radius: 50%;
+              display: flex; align-items: center; justify-content: center;
+              color: white; font-size: 13px; font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+              border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,.22);
+            }
+          </style>
+        </head>
+        <body>
+          <div id="map"></div>
+          <script>
+            const map = L.map('map', { zoomControl: true }).setView([33.9922, -86.0014], 16);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+              maxZoom: 19,
+              attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+            function braceletIcon(color) {
+              return L.divIcon({ className: '', iconSize: [40, 40], iconAnchor: [20, 20], html: `<div class="pin" style="background:${'$'}{color}">●</div>` });
+            }
+            function zoneIcon(color, restricted) {
+              return L.divIcon({ className: '', iconSize: [28, 28], iconAnchor: [14, 14], html: `<div class="zone" style="background:${'$'}{color}">${'$'}{restricted ? '!' : '✓'}</div>` });
+            }
+            $zoneScript
+            $braceletScript
+          </script>
+        </body>
+        </html>
+    """.trimIndent()
 }
 
 @Composable

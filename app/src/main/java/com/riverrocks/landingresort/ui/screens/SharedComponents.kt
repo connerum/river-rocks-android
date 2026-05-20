@@ -41,6 +41,7 @@ import com.riverrocks.landingresort.ui.theme.DeepBlue
 import com.riverrocks.landingresort.ui.theme.ForestGreen
 import com.riverrocks.landingresort.ui.theme.GoldAccent
 import com.riverrocks.landingresort.ui.theme.RiverBlue
+import com.riverrocks.landingresort.ui.theme.TextPrimary
 import com.riverrocks.landingresort.ui.theme.TextSecondary
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
@@ -69,7 +70,7 @@ fun IosCard(
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = CardBackground),
+        colors = CardDefaults.cardColors(containerColor = CardBackground, contentColor = TextPrimary),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
         content()
@@ -109,8 +110,8 @@ fun <T> UnderlineSegmentPicker(
                     Text(
                         text = title(item),
                         style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
-                        color = if (active) DeepBlue else TextSecondary,
+                        fontWeight = if (active) FontWeight.Bold else FontWeight.SemiBold,
+                        color = if (active) DeepBlue else TextPrimary.copy(alpha = 0.82f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

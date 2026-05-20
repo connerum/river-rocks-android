@@ -2,6 +2,7 @@ package com.riverrocks.landingresort.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -13,11 +14,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
 import com.riverrocks.landingresort.data.models.*
 import com.riverrocks.landingresort.ui.theme.*
 import com.riverrocks.landingresort.viewmodel.ResortViewModel
@@ -141,14 +145,14 @@ private fun AccommodationCard(accommodation: Accommodation, onClick: () -> Unit)
                 GradientIcon(accommodationIcon(accommodation.type), null, riverGradient)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(accommodation.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text(accommodation.type.title, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+                    Text(accommodation.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = TextPrimary)
+                    Text(accommodation.type.title, style = MaterialTheme.typography.bodySmall, color = TextSecondary.copy(alpha = 0.95f), fontWeight = FontWeight.Medium)
                 }
                 accommodation.sleeps?.let {
                     AssistChip(onClick = {}, label = { Text(if (it == "Varies") "Sleeps Varies" else "Sleeps $it") }, leadingIcon = { Icon(Icons.Default.Groups, null, Modifier.size(14.dp)) })
                 }
             }
-            Text(accommodation.description, style = MaterialTheme.typography.bodyMedium, color = TextSecondary, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            Text(accommodation.description, style = MaterialTheme.typography.bodyMedium, color = TextSecondary.copy(alpha = 0.98f), maxLines = 3, overflow = TextOverflow.Ellipsis)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 accommodation.amenities.forEach { ChipText(it) }
             }
@@ -169,13 +173,13 @@ private fun VehicleCard(vehicle: RentalVehicle, onClick: () -> Unit) {
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(vehicle.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Text(vehicle.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = TextPrimary)
                         if (vehicle.requiresWaiver) {
                             Spacer(Modifier.width(6.dp))
                             Icon(Icons.Default.GppMaybe, contentDescription = "Waiver required", tint = WarningOrange, modifier = Modifier.size(16.dp))
                         }
                     }
-                    Text(vehicle.description, style = MaterialTheme.typography.bodySmall, color = TextSecondary, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    Text(vehicle.description, style = MaterialTheme.typography.bodySmall, color = TextSecondary.copy(alpha = 0.98f), maxLines = 3, overflow = TextOverflow.Ellipsis)
                 }
             }
             vehicle.capacityText?.let { Text(it, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = DeepBlue) }
@@ -222,17 +226,19 @@ private fun RateTag(option: RentalRateOption, modifier: Modifier = Modifier) {
 @Composable
 private fun AccommodationDetailSheet(accommodation: Accommodation, onDismiss: () -> Unit) {
     val openUrl = rememberUrlOpener()
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         BookingDetailScaffold(
             title = accommodation.name,
             kicker = accommodation.type.title,
             subtitle = accommodation.sleeps?.let { if (it == "Varies") "Sleeps Varies" else "Sleeps $it" },
             icon = accommodationIcon(accommodation.type),
             gradient = deepToRiver,
+            imageURL = accommodation.imageURL,
             description = accommodation.description,
             onDismiss = onDismiss,
         ) {
-            Text("Highlights", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text("Highlights", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = TextPrimary)
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 accommodation.amenities.chunked(2).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -259,13 +265,15 @@ private fun AccommodationDetailSheet(accommodation: Accommodation, onDismiss: ()
 @Composable
 private fun VehicleDetailSheet(vehicle: RentalVehicle, onDismiss: () -> Unit) {
     val openUrl = rememberUrlOpener()
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         BookingDetailScaffold(
             title = vehicle.name,
             kicker = vehicle.category.title,
             subtitle = vehicle.capacityText,
             icon = vehicleIcon(vehicle.category),
             gradient = goldGradient,
+            imageURL = vehicle.imageURL,
             description = vehicle.description,
             onDismiss = onDismiss,
         ) {
@@ -307,11 +315,16 @@ private fun BookingDetailScaffold(
     subtitle: String?,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     gradient: List<Color>,
+    imageURL: String?,
     description: String,
     onDismiss: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(Modifier.fillMaxWidth()) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+    ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -319,7 +332,25 @@ private fun BookingDetailScaffold(
                 .background(Brush.linearGradient(gradient)),
             contentAlignment = Alignment.BottomStart,
         ) {
-            Icon(icon, contentDescription = null, modifier = Modifier.align(Alignment.Center).size(72.dp), tint = Color.White.copy(alpha = 0.9f))
+            if (!imageURL.isNullOrBlank()) {
+                AsyncImage(
+                    model = imageURL,
+                    contentDescription = title,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop,
+                )
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(Color.Black.copy(alpha = 0.04f), Color.Black.copy(alpha = 0.72f))
+                            )
+                        )
+                )
+            } else {
+                Icon(icon, contentDescription = null, modifier = Modifier.align(Alignment.Center).size(72.dp), tint = Color.White.copy(alpha = 0.9f))
+            }
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(kicker, color = Color.White, style = MaterialTheme.typography.labelLarge, modifier = Modifier.background(Color.White.copy(alpha = 0.16f), RoundedCornerShape(18.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
                 Text(title, color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -330,7 +361,7 @@ private fun BookingDetailScaffold(
             }
         }
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-            Text(description, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+            Text(description, style = MaterialTheme.typography.bodyMedium, color = TextSecondary.copy(alpha = 0.98f))
             content()
         }
     }
@@ -372,7 +403,7 @@ fun EventCard(event: ResortEvent, hasTicket: Boolean, ticket: EventTicket?, view
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(event.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                        Text(event.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = TextPrimary, modifier = Modifier.weight(1f))
                         if (event.isFeatured) Icon(Icons.Default.Star, contentDescription = "Featured", tint = WarningOrange, modifier = Modifier.size(16.dp))
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -381,7 +412,7 @@ fun EventCard(event: ResortEvent, hasTicket: Boolean, ticket: EventTicket?, view
                     }
                 }
             }
-            Text(event.description, style = MaterialTheme.typography.bodyMedium, color = TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(event.description, style = MaterialTheme.typography.bodyMedium, color = TextSecondary.copy(alpha = 0.98f), maxLines = 2, overflow = TextOverflow.Ellipsis)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (event.isFree) {
                     Text("Free Event", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = SuccessGreen)

@@ -44,9 +44,19 @@ Goal: make the Android app match `/Users/connerum/rork-river-rocks-resort-app` i
 - [x] Re-run debug build after fixes.
 - [x] Final manual sanity pass against iOS reference screens.
 
+## Follow-up Adjustments
+
+- [x] Increase contrast for home section labels, quick-action card text, event labels, booking cards, and shared card content.
+- [x] Fix Slide to Open Gate slider bounds so the thumb reaches the visual end of the track.
+- [x] Open stay and vehicle detail sheets fully on first tap instead of stopping at a partial sheet state.
+- [x] Replace stay/vehicle placeholder detail art with the iOS property image URLs via Coil image loading.
+- [x] Replace the static SafetyLinq drawing with a WebView-backed Leaflet/OpenStreetMap map that renders zones and bracelet markers.
+- [x] Rebuild the debug APK after the follow-up fixes.
+
 ## Notes
 
 - Baseline build failed before code compilation because `local.properties` pointed at `/opt/android-sdk`; this workspace has the SDK at `/Users/connerum/Library/Android/sdk`.
 - `./gradlew :app:assembleDebug` completed successfully after the source updates.
 - `./gradlew :app:lintDebug` completed successfully.
+- `./gradlew :app:assembleDebug` and `./gradlew :app:lintDebug` completed successfully after the follow-up UI, image, sheet, slider, and SafetyLinq map fixes.
 - Tracked Gradle/build cache files were restored after verification; untracked generated intermediates were removed to keep the diff focused on source.
